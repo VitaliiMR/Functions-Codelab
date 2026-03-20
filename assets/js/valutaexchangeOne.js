@@ -3,14 +3,11 @@
 // knap til udregning
 const calculateButton = document.getElementById('calculateButt');
 
-
 calculateButton.addEventListener('click', (e) => {
     e.preventDefault();
     //alert('Jeg vil gerne kalde en funktion der kan regne valutaen ud...');
     gatherInputData();
 });
-
-
 
 
 // indsamling af data fra dom (model code fra MVC)
@@ -21,13 +18,8 @@ function gatherInputData() {
     const myDanishAmount = document.getElementById('danishAmount').value;
 
 
-
-
     makeExchange(myEuroRate, myDollarRate, myDanishAmount);
 }
-
-
-
 
 // håndterer data behandling  (controller code fra MVC)
 function makeExchange(myEuroRate, myDollarRate, myDanishAmount) {
@@ -40,10 +32,6 @@ function makeExchange(myEuroRate, myDollarRate, myDanishAmount) {
 
 
 
-
-
-
-
 // viser resultatet  (view code fra MVC)
 function showResult(myEuroResult, myDollarResult, myDanishAmount) {
     const resultElement = document.getElementById('result');
@@ -52,9 +40,8 @@ function showResult(myEuroResult, myDollarResult, myDanishAmount) {
 }
 
 
-
-
-
 //  funktion der returnerer en veksel udregning skal skrives her
-
+function calculateExchange(danishAmount, exchangeRate) {
+    return danishAmount / exchangeRate;
+}   
 

@@ -20,9 +20,6 @@ function gatherInputData() {
 
     const myDanishAmount = document.getElementById('danishAmount').value;
 
-
-
-
     makeExchange(myEuroRate, myDollarRate, myDanishAmount);
 }
 
@@ -38,8 +35,16 @@ function showResult(myEuroResult, myDollarResult, myDanishAmount) {
 
 }
 
-/* skriv din kode herunder.
+function calculateExchange(danishAmount, exchangeRate) {
+    return danishAmount / exchangeRate;
+}
 
+function makeExchange(myEuroRate, myDollarRate, myDanishAmount) {
+
+    let myDollars = calculateExchange(myDanishAmount, myDollarRate);
+    let myEuros = calculateExchange(myDanishAmount, myEuroRate);
+    showResult(myEuros, myDollars, myDanishAmount);
+}
 
 
 
